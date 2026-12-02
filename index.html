@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh VanLandingham | Regulatory Compliance &amp; Program Leadership</title>
+<meta name="description" content="Josh VanLandingham: 17+ years at Honda leading vehicle regulatory compliance, software update (UN R156) programs, and cross-functional engineering teams.">
+<style>
+  :root {
+    --navy: #102b49;
+    --blue: #1769aa;
+    --ink: #203044;
+    --muted: #607186;
+    --line: #dce4ec;
+    --bg: #f4f7fa;
+    --tint: #edf5fc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+  .container { width: min(1120px, 92%); margin: auto; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color: #fff; padding: 72px 0 56px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; color: #a9c9e6; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 16px 0 12px; }
+  h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.2; margin: 0 0 16px; color: var(--navy); }
+  h3 { margin: 0 0 6px; color: var(--navy); font-size: 19px; line-height: 1.3; }
+  .intro { max-width: 800px; font-size: 19px; color: #d9e6f3; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .btn-primary { background: #fff; color: var(--navy); }
+  .btn-ghost { border: 1px solid #6f93b6; color: #fff; }
+  .btn-ghost:hover { background: #234663; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .metric { background: #234663; border-radius: 9px; padding: 18px 20px; }
+  .metric strong { display: block; font-size: 28px; color: #fff; line-height: 1.2; }
+  .metric span { font-size: 13px; color: #d9e6f3; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .nav-inner { display: flex; flex-wrap: wrap; gap: 22px; padding: 14px 0; }
+  nav a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: bold; }
+  nav a:hover { color: var(--blue); }
+  main section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(22px, 4vw, 42px); margin: 30px 0; }
+  .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; color: var(--blue); margin-bottom: 6px; }
+  .lead { font-size: 18px; max-width: 880px; color: #43566c; margin-top: 0; }
+  .fit { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  .fit th, .fit td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .fit th { background: var(--tint); color: var(--navy); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .fit td:first-child { font-weight: bold; color: var(--navy); width: 32%; }
+  .subhead { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 34px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: #fbfdff; display: flex; flex-direction: column; }
+  .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .card p { margin: 0 0 8px; }
+  .card ul { padding-left: 18px; margin: 6px 0 12px; }
+  .card li { margin-bottom: 6px; }
+  .card .tags { margin-top: auto; }
+  .result { font-weight: bold; color: var(--navy); }
+  .status { display: inline-block; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 10px; background: #fff1d6; color: #7a5200; margin-left: 6px; vertical-align: middle; }
+  .highlight { border-left: 4px solid var(--blue); background: var(--tint); padding: 16px 20px; margin: 22px 0 0; }
+  .tag { display: inline-block; background: #e7f0f8; color: var(--navy); padding: 4px 10px; margin: 4px 4px 0 0; border-radius: 5px; font-size: 13px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 0; counter-reset: step; }
+  .flow div { background: var(--tint); border-radius: 8px; padding: 14px; font-size: 14px; position: relative; }
+  .flow div strong { display: block; color: var(--navy); margin-bottom: 4px; }
+  .timeline { list-style: none; padding: 0; margin: 10px 0 0; }
+  .timeline li { position: relative; padding: 0 0 20px 26px; border-left: 2px solid var(--line); }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+  .timeline .when { font-size: 13px; color: var(--muted); }
+  .timeline h3 { font-size: 17px; margin: 0; }
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; }
+  .skills p { margin: 0 0 12px; font-size: 15px; }
+  footer { background: var(--navy); color: #d9e6f3; padding: 32px 0; margin-top: 46px; font-size: 14px; }
+  footer a { color: #fff; }
+  @media (max-width: 800px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .cards, .two-col { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .fit td:first-child { width: auto; }
+    header { padding: 48px 0; }
+  }
+  @media print {
+    nav, .actions { display: none; }
+    header, footer { background: #fff; color: var(--ink); }
+    .intro, .metric span, .metric strong, .eyebrow { color: var(--ink); }
+    .metric { background: var(--tint); }
+    main section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">Regulatory Compliance · Program Leadership · Vehicle Software</div>
+    <h1>Josh VanLandingham</h1>
+    <p class="intro">Engineering manager and program leader with 17+ years at Honda turning regulations into working processes, from EPA and CARB emissions certification to UN&nbsp;R156 software update compliance. I bring structure to ambiguous, high-stakes work and keep cross-functional teams moving when requirements change.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="assets/Josh-VanLandingham-Resume.pdf" target="_blank" rel="noopener">View Résumé (PDF) ↗</a>
+      <a class="btn btn-ghost" href="#projects">Selected Projects</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/josh-vanlandingham" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="mailto:joshvan81@aol.com">Email</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><strong>17+ yrs</strong><span>Honda vehicle development, compliance &amp; program leadership</span></div>
+      <div class="metric"><strong>50+</strong><span>Engineers managed, including offshore support</span></div>
+      <div class="metric"><strong>100%</strong><span>First-time pass rate on official technical submissions</span></div>
+      <div class="metric"><strong>3</strong><span>U.S. patents, including an autonomous vehicle control system</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#fit">Role Fit</a>
+    <a href="#projects">Honda Projects</a>
+    <a href="#tintworld">Tint World</a>
+    <a href="#controltower">Control Tower Case Study</a>
+    <a href="#experience">Experience</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="fit">
+    <div class="label">01 / Role Fit</div>
+    <h2>Program Manager, Regulatory Reporting</h2>
+    <p class="lead">Regulatory reporting at scale means taking an obligation, deciding exactly what has to be captured and submitted, and building workflows that keep submissions accurate as volume grows. I've done that work with regulators for most of my career: EPA, CARB and EU emissions certification, official technical submissions for safety control systems, and now UN&nbsp;R156 compliance for every North American–developed Honda and Acura vehicle.</p>
+    <table class="fit">
+      <thead><tr><th>What the role needs</th><th>Where I've done it</th></tr></thead>
+      <tbody>
+        <tr><td>Interpret and operationalize regulatory reporting requirements</td><td>Translate UN&nbsp;R156 SUMS requirements into development work standards and V&amp;V practices. Earlier, coordinated emissions and OBD compliance with regulatory offices in Los Angeles, Ann Arbor, Japan and Europe, timed to certification milestones.</td></tr>
+        <tr><td>Accuracy in submissions to regulators</td><td>Held final accountability for official technical submissions across multi-platform advanced safety control programs, with a <strong>100% first-time pass rate</strong>. Led fuel-metering OBD negotiations with the EPA that let Honda finalize compliance for its first U.S. E85 flex-fuel vehicle.</td></tr>
+        <tr><td>Drive automation and scalable workflows</td><td>Leading an automated OTA verification platform aimed at cutting full verification from months to under a week. Rolled out an ALM system with real-time KPI dashboards for ~130 engineers, and built an AI-assisted publishing app with an approval workflow for my own business.</td></tr>
+        <tr><td>Lead complex cross-functional programs</td><td>Managed 9–12 concurrent supplier-dependent programs. Standardized software workflows across two divisions, four departments and Japan R&amp;D. Led international teams to deliver six autonomous vehicles shown at CES 2018.</td></tr>
+        <tr><td>Communicate status, risk and priorities to executives</td><td>Present monthly SUMS compliance progress and OTA market updates to executive leadership. Previously reported resources, budgets and program performance to executives and escalated issues with recovery plans.</td></tr>
+        <tr><td>5+ years of people management</td><td>Department manager from 2019 to 2024, leading 45–50+ engineers with about 98% retention and a 4.6/5.0 leadership 360 rating. Before that, group leader from 2010.</td></tr>
+        <tr><td>AV, safety and road-safety context</td><td>Managed ADAS calibration for North American–developed vehicles, including early Honda Sensing 360 development. Supported ISO&nbsp;26262 practices and FMVSS No.&nbsp;127 planning, and led Honda's autonomous ATV program.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="projects">
+    <div class="label">02 / Honda Development &amp; Manufacturing of America</div>
+    <h2>Relevant Honda Projects</h2>
+    <p class="lead">Selected programs from my time at Honda, grouped by how they relate to regulatory reporting work. Descriptions contain only information appropriate for public sharing.</p>
+
+    <h3 class="subhead">Regulatory compliance &amp; reporting</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>UN R156 Software Update Management System Compliance</h3>
+        <div class="meta">Senior Principal Program Manager · Sep 2026 – present</div>
+        <p>Lead the SUMS compliance program for all North American–developed Honda and Acura vehicles.</p>
+        <ul>
+          <li>Translate regulatory requirements into development work standards and verification and validation practices.</li>
+          <li>Building the OTA development process, standards and tools as the scope grows from 3 to 26 target ECUs.</li>
+          <li>Present monthly compliance progress, risks and decisions to executive leadership.</li>
+        </ul>
+        <div class="tags"><span class="tag">UN R156</span><span class="tag">SUMS</span><span class="tag">Executive reporting</span></div>
+      </div>
+      <div class="card">
+        <h3>Official Technical Submissions: Advanced Safety Control Systems</h3>
+        <div class="meta">Department Manager, Vehicle Dynamics Control · 2019 – 2022</div>
+        <p>Final accountability for official technical submissions across multi-platform advanced safety control system programs.</p>
+        <ul>
+          <li>Led 45 engineers through 7 minor and 3 full model change developments.</li>
+          <li>Managed cybersecurity compliance for advanced safety control systems.</li>
+        </ul>
+        <p class="result">100% technical evaluation first-time pass rate.</p>
+        <div class="tags"><span class="tag">Submission accuracy</span><span class="tag">Safety systems</span><span class="tag">Cybersecurity</span></div>
+      </div>
+      <div class="card">
+        <h3>Emissions &amp; OBD Certification with EPA, CARB and EU</h3>
+        <div class="meta">Test Engineer → Group Leader · 2007 – 2018</div>
+        <p>Coordinated emissions and on-board diagnostics compliance with regulatory offices in Los Angeles, Ann Arbor, Japan and Europe, aligning hardware and software changes with certification milestones.</p>
+        <ul>
+          <li>Led exhaust emissions and OBD development for Honda's first U.S. E85 flex-fuel vehicle, including fuel-metering OBD negotiations with the EPA that allowed Honda to finalize compliance for mass production.</li>
+          <li>Led emissions compliance negotiations with the EPA, CARB and European Union for Powersports products.</li>
+        </ul>
+        <div class="tags"><span class="tag">EPA</span><span class="tag">CARB</span><span class="tag">EU</span><span class="tag">Certification</span></div>
+      </div>
+      <div class="card">
+        <h3>Transient Engine Dyno &amp; Evaporative Emissions (SHED) Facility</h3>
+        <div class="meta">Large Project Lead · 18-month program · $5.5M</div>
+        <p>Brought in-house measurement of off-road vehicle evaporative emissions to Honda's North American Powersports R&amp;D to support California compliance, alongside a transient engine dynamometer.</p>
+        <ul>
+          <li>Coordinated facilities, purchasing and three supplier teams from specification through commissioning.</li>
+          <li>Goals: cut development schedules by about 3 months and remove 2 prototype vehicles per development.</li>
+        </ul>
+        <div class="tags"><span class="tag">CARB evaporative</span><span class="tag">Capital project</span><span class="tag">Supplier management</span></div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Automation, data systems &amp; process</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>Automated OTA Verification Platform <span class="status">In progress</span></h3>
+        <div class="meta">Senior Principal Program Manager · 2026 – present</div>
+        <p>Leading onsite and offshore teams to build a release verification platform for over-the-air updates across vehicle development and mass production.</p>
+        <ul>
+          <li>Automated test-case creation, comparison against known standards, and report generation.</li>
+          <li>Integrates with software- and hardware-in-the-loop (SILS/HILS) and in-vehicle testing.</li>
+          <li>Generative AI to propose new test scenarios and check customer-facing display messages for accuracy.</li>
+        </ul>
+        <p class="result">Target: 24/7 testing; full verification from months to under one week.</p>
+        <div class="tags"><span class="tag">Test automation</span><span class="tag">Automated reporting</span><span class="tag">Gen-AI</span></div>
+      </div>
+      <div class="card">
+        <h3>Application Lifecycle Management (IBM RTC) Rollout</h3>
+        <div class="meta">Large Project Lead · 18-month program</div>
+        <p>Implemented one scalable system to manage every development task and issue, by engineer and by project, across the Advanced Safety Controls division.</p>
+        <ul>
+          <li>Defined tasks, deliverables and timelines for each function group, plus process links with Honda R&amp;D in Japan.</li>
+          <li>Trained and supported about 130 engineers; KPIs generated in real time on dashboards.</li>
+        </ul>
+        <p class="result">All objectives met on time and on budget; payback in about 1.5 years. Still the division's main tracking system.</p>
+        <div class="tags"><span class="tag">KPI automation</span><span class="tag">Dashboards</span><span class="tag">Change management</span></div>
+      </div>
+      <div class="card">
+        <h3>EPS &amp; ADAS Software Management and Supplier Improvement</h3>
+        <div class="meta">Principal Program Manager · Nov 2021 – Aug 2022</div>
+        <p>Emergency initiative to prevent repeat electronic power steering software issues and reduce the risk of problems reaching the market.</p>
+        <ul>
+          <li>Set supplier KPIs and introduced software and calibration release management processes using IBM RTC and AVL CRETA.</li>
+          <li>Standardized workflows, governance and review criteria across 2 divisions, 4 departments and Japan R&amp;D; supported revisions to development contracts and SLAs that affected global programs.</li>
+        </ul>
+        <p class="result">Supplier agreement secured, users trained, software errors reduced.</p>
+        <div class="tags"><span class="tag">Governance</span><span class="tag">Supplier SLAs</span><span class="tag">Release control</span></div>
+      </div>
+      <div class="card">
+        <h3>Autonomous ATV Research Program</h3>
+        <div class="meta">Large Project Lead · Oct 2016 – Jan 2018</div>
+        <p>Took Honda's autonomous Workhorse concept from product planning to working autonomous off-road vehicles: first for a Honda executive review, then a public demonstration at CES 2018.</p>
+        <ul>
+          <li>Coordinated teams and suppliers across Ohio, California, Michigan, Germany and Japan.</li>
+          <li>Set performance targets and wrote field-test safety procedures.</li>
+        </ul>
+        <p class="result">Six vehicles shown at CES 2018; Honda R&amp;D President's Award; U.S. patent US10967875B2.</p>
+        <p><a href="https://www.youtube.com/watch?v=PuGoP_eCXZk" target="_blank" rel="noopener">Video 1 ↗</a> &nbsp; <a href="https://www.youtube.com/watch?v=RNCfzURD31U" target="_blank" rel="noopener">Video 2 ↗</a></p>
+        <div class="tags"><span class="tag">Autonomy</span><span class="tag">Field-test safety</span><span class="tag">International teams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tintworld">
+    <div class="label">03 / Business Ownership</div>
+    <h2>Tint World Columbus &amp; the Social Media Planning Tool</h2>
+    <p class="lead">In 2024 I launched Ohio's first Tint World franchise. It was profitable in its first year and reached $800K in revenue in year two. I set up SOPs, KPIs and staff training so the shop runs without me there every day.</p>
+    <p>To keep the shop's marketing consistent without adding staff hours, I used Claude Code to build a full-stack social media planning application. The shop uses it every day.</p>
+    <div class="flow">
+      <div><strong>1 · Ingest</strong>Pulls job photos from OneDrive and service data from the point-of-sale system through APIs.</div>
+      <div><strong>2 · Draft</strong>AI generates post captions automatically from the job details.</div>
+      <div><strong>3 · Review</strong>Staff edit and approve every post. Nothing publishes without sign-off.</div>
+      <div><strong>4 · Publish</strong>Approved posts are scheduled and published to social platforms through their APIs.</div>
+    </div>
+    <div class="highlight"><strong>Why it matters for regulatory reporting:</strong> it's the same pattern a reporting pipeline needs. Data is pulled from systems of record rather than re-keyed, automation produces a draft, and a person reviews and approves before anything goes out.</div>
+    <div style="margin-top:14px"><span class="tag">Full-stack app</span><span class="tag">API integration</span><span class="tag">AI with human review</span><span class="tag">Claude Code</span></div>
+  </section>
+
+  <section id="controltower">
+    <div class="label">04 / Portfolio Case Study</div>
+    <h2>Capacity Delivery Control Tower</h2>
+    <p class="lead">An independent case study built on simulated data. It's an executive decision-support system that connects capacity commitments, delivery risk, management accountability, source-data reconciliation and governance for AI-assisted investigations. It shows how I structure reporting so leaders can see what's at risk, who owns it and whether the data behind it can be trusted.</p>
+    <div><span class="tag">Executive reporting</span><span class="tag">Data quality &amp; reconciliation</span><span class="tag">Action tracking</span><span class="tag">AI governance</span></div>
+    <p><a href="https://jvanlandingham.github.io/capacity-delivery-control-tower/" target="_blank" rel="noopener">Open the full case study ↗</a></p>
+  </section>
+
+  <section id="experience">
+    <div class="label">05 / Experience</div>
+    <h2>Career Summary</h2>
+    <div class="two-col">
+      <ul class="timeline">
+        <li><div class="when">Sep 2026 – present · Honda</div><h3>Senior Principal Program Manager, SUMS Regulatory Compliance &amp; OTA Management</h3></li>
+        <li><div class="when">Apr 2024 – present</div><h3>Owner, Tint World Columbus</h3></li>
+        <li><div class="when">2022 – 2024 · Honda</div><h3>Department Manager, ADAS Calibration &amp; Integrated Controls</h3></li>
+        <li><div class="when">2019 – 2022 · Honda</div><h3>Department Manager, Vehicle Dynamics Control Development</h3></li>
+        <li><div class="when">2018 – 2019 · Honda</div><h3>Group Leader, Integrated Control Systems, HILS &amp; DILS</h3></li>
+        <li><div class="when">2012 – 2018 · Honda</div><h3>Group Leader, Powersports Powertrain Test &amp; Design</h3></li>
+        <li><div class="when">2007 – 2012 · Honda</div><h3>Test Engineer → Group Leader, Engine Emissions &amp; OBD Calibration</h3></li>
+        <li><div class="when">2006</div><h3>B.S. Mechanical Engineering, Mississippi State University</h3></li>
+      </ul>
+      <div class="skills">
+        <p><strong>Certifications:</strong> Project Management Professional (PMP) in progress, target mid-December 2026.</p>
+        <p><strong>Patents:</strong> US10967875B2 (autonomous ATV control system) · US10898771B2 (autonomous golf caddie/cart) · US9638117B2 (fuel control).</p>
+        <p><strong>Program skills:</strong> roadmaps, forecasting, risk and dependency management, regulatory compliance, supplier KPIs and SLAs, offshore team leadership, Lean R&amp;D (kaizen, PDCA, standardized work).</p>
+        <p><strong>Tools:</strong> Excel/VBA, MS Project, Jira, Confluence, Power BI, SharePoint, IBM RTC, AVL CRETA, Claude Code, ChatGPT, Copilot.</p>
+        <p><a href="assets/Josh-VanLandingham-Resume.pdf" target="_blank" rel="noopener">Download full résumé (PDF) ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Josh VanLandingham · Marysville, Ohio · <a href="mailto:joshvan81@aol.com">joshvan81@aol.com</a> · <a href="https://www.linkedin.com/in/josh-vanlandingham" target="_blank" rel="noopener">LinkedIn</a><br>
+    Project descriptions are summaries prepared for public sharing and contain no confidential Honda information.
+  </div>
+</footer>
+
+</body>
+</html>
