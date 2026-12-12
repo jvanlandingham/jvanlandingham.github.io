@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Services Delivery Portfolio | Josh VanLandingham, PMP</title>
+<meta name="description" content="Work samples by Josh VanLandingham, PMP: a simulated central Ohio drone construction monitoring portfolio with delivery dashboard, budget forecast, customer status report and delivery templates.">
+<style>
+  :root {
+    --navy: #102b49; --blue: #1769aa; --ink: #203044; --muted: #5d6e82; --line: #dce4ec;
+    --bg: #f4f7fa; --tint: #edf5fc; --card: #fff;
+    --green: #1f7a4d; --green-bg: #e3f3ea; --amber: #8a5a00; --amber-bg: #fff1d6; --red: #a3302a; --red-bg: #fbe7e5; --gray-bg: #eef1f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  .container { width: min(1180px, 94%); margin: auto; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color: #fff; padding: 46px 0 30px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; color: #a9c9e6; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 12px 0 10px; }
+  .intro { max-width: 860px; font-size: 17px; color: #d9e6f3; margin: 0 0 16px; }
+  .notice { display: inline-block; background: #234663; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #e8f0f8; }
+  .back { color: #a9c9e6; font-size: 14px; text-decoration: none; }
+  nav.tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .tabs-inner { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 0; }
+  .tab { border: 0; background: none; font: bold 14px Arial, sans-serif; color: var(--navy); padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .tab:hover:not([aria-selected="true"]) { background: var(--tint); }
+  main { padding: 24px 0 40px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  section.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: clamp(18px, 3vw, 30px); margin: 0 0 22px; }
+  h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 6px; color: var(--navy); }
+  h3 { font-size: 17px; margin: 0 0 10px; color: var(--navy); }
+  .lead { color: #43566c; max-width: 900px; margin: 0 0 18px; }
+  .asof { font-size: 13px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 16px 0 4px; }
+  .kpi { background: var(--tint); border-radius: 9px; padding: 14px; }
+  .kpi strong { display: block; font-size: 24px; color: var(--navy); line-height: 1.2; }
+  .kpi span { font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--tint); color: var(--navy); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; white-space: nowrap; }
+  td.nw, #raid td:first-child, #changes td:nth-child(-n+2), #invoices td:first-child, #invoices td:nth-child(3) { white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 12px; font-weight: bold; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
+  .g { background: var(--green-bg); color: var(--green); }
+  .a { background: var(--amber-bg); color: var(--amber); }
+  .r { background: var(--red-bg); color: var(--red); }
+  .n { background: var(--gray-bg); color: var(--muted); }
+  .stages { display: flex; gap: 3px; min-width: 300px; }
+  .stage { flex: 1; font-size: 11px; text-align: center; padding: 4px 2px; border-radius: 4px; background: var(--gray-bg); color: var(--muted); }
+  .stage.done { background: #cfe3f5; color: var(--navy); }
+  .stage.now { background: var(--blue); color: #fff; font-weight: bold; }
+  .stage.late { background: var(--red); color: #fff; font-weight: bold; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: 170px repeat(10, 1fr); gap: 3px; font-size: 12px; min-width: 760px; }
+  .cal div { padding: 6px 4px; border-radius: 4px; text-align: center; }
+  .cal .hd { background: var(--tint); color: var(--navy); font-weight: bold; }
+  .cal .site { text-align: left; font-weight: bold; color: var(--navy); background: #fafcfe; }
+  .cal .fl { background: var(--blue); color: #fff; font-weight: bold; }
+  .cal .wx { background: var(--amber-bg); color: var(--amber); font-weight: bold; }
+  .cal .emp { background: #f7f9fb; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  ul.clean { padding-left: 18px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 6px; }
+  .why { border-left: 4px solid var(--blue); background: var(--tint); padding: 12px 16px; margin-top: 16px; font-size: 14.5px; }
+  svg text { font-family: Arial, sans-serif; }
+  .report { max-width: 900px; margin: auto; }
+  .report-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--navy); padding-bottom: 12px; margin-bottom: 14px; }
+  .rag { font-size: 14px; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .btn { display: inline-block; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 6px; padding: 7px 12px; font: bold 13px Arial, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--tint); }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  select { font: 14px Arial, sans-serif; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .check td:first-child { width: 28px; }
+  .tick { color: var(--green); font-weight: bold; }
+  footer { background: var(--navy); color: #d9e6f3; padding: 24px 0; font-size: 13px; }
+  footer a { color: #fff; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .grid2, .twocol { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, nav.tabs, footer, .toolbar, .noprint { display: none !important; }
+    body { background: #fff; }
+    .panel { display: none !important; }
+    .panel.active { display: block !important; }
+    section.box { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="back" href="../">← jvanlandingham.github.io</a>
+    <div class="eyebrow" style="margin-top:14px">Work samples · Senior Project Manager, Drone Services (Skyports, Columbus OH)</div>
+    <h1>Drone Construction Monitoring: Delivery Portfolio</h1>
+    <p class="intro">How I would run a multi-site drone construction monitoring portfolio in central Ohio: from contract and site readiness through data capture, processing, quality checks and customer acceptance, with the budget visible the whole way. Built by Josh VanLandingham, PMP.</p>
+    <div class="notice">Independent work sample. All projects, customers and figures are simulated. Not affiliated with or endorsed by Skyports.</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Portfolio sections">
+  <div class="container tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="portfolio" aria-selected="true">1 · Portfolio dashboard</button>
+    <button class="tab" role="tab" data-tab="budget" aria-selected="false">2 · Budget &amp; forecast</button>
+    <button class="tab" role="tab" data-tab="report" aria-selected="false">3 · Customer status report</button>
+    <button class="tab" role="tab" data-tab="templates" aria-selected="false">4 · Delivery templates</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 1 PORTFOLIO -->
+  <div class="panel active" id="portfolio">
+    <section class="box">
+      <h2>Central Ohio construction monitoring portfolio</h2>
+      <p class="asof">Simulated weekly snapshot · week of Dec 14, 2026</p>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="box">
+      <h3>Capture-to-acceptance status, latest cycle per site</h3>
+      <p class="small" style="margin-top:-4px">Each cycle moves through five handoffs. The highlighted stage is where it sits today; red means it is past its due date.</p>
+      <div class="scroll"><table id="pipeline"></table></div>
+    </section>
+
+    <div class="grid2">
+      <section class="box">
+        <h3>Flight schedule, next two weeks</h3>
+        <div class="scroll"><div class="cal" id="cal"></div></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Planned flight</span><span><i style="background:var(--amber-bg);border:1px solid var(--amber)"></i>Planned, weather or airspace risk</span></div>
+      </section>
+      <section class="box">
+        <h3>On-time delivery, last 12 weeks</h3>
+        <div id="trend"></div>
+        <p class="small">Share of deliverables accepted by the date agreed with the customer. Target 95%.</p>
+      </section>
+    </div>
+
+    <section class="box">
+      <h3>Risks and decisions due</h3>
+      <div class="scroll"><table id="risks"></table></div>
+      <div class="why"><strong>How I use this view:</strong> one page for the weekly delivery review with Flight Operations, Processing and the customer leads. Anything red gets an owner and a date before the meeting ends, and decisions go up early, with options attached, instead of after a missed delivery.</div>
+    </section>
+  </div>
+
+  <!-- 2 BUDGET -->
+  <div class="panel" id="budget">
+    <section class="box">
+      <h2>Budget, forecast and invoicing</h2>
+      <p class="lead">Cost tracking I would maintain with Finance: actual cost to date, a forecast at completion for every project, approved and pending scope changes, and the invoicing milestones that turn delivered work into cash.</p>
+      <div class="kpis" id="bkpis"></div>
+    </section>
+    <section class="box">
+      <h3>Budget vs. forecast at completion</h3>
+      <div id="bchart"></div>
+      <div class="scroll" style="margin-top:12px"><table id="btable"></table></div>
+      <p class="small">Forecast at completion = actual cost to date + estimate to complete, re-forecast weekly. Variance over 5% is flagged amber, over 10% red.</p>
+    </section>
+    <div class="grid2">
+      <section class="box">
+        <h3>Scope changes</h3>
+        <div class="scroll"><table id="changes"></table></div>
+      </section>
+      <section class="box">
+        <h3>Invoicing milestones, next 60 days</h3>
+        <div class="scroll"><table id="invoices"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3 REPORT -->
+  <div class="panel" id="report">
+    <section class="box">
+      <div class="toolbar noprint">
+        <label for="rsel"><strong>Project:</strong></label>
+        <select id="rsel"></select>
+        <button class="btn" onclick="window.print()">Print / save as PDF</button>
+        <span class="small">One page I would send the customer before each monthly review.</span>
+      </div>
+      <div class="report" id="rep"></div>
+    </section>
+  </div>
+
+  <!-- 4 TEMPLATES -->
+  <div class="panel" id="templates">
+    <section class="box">
+      <h2>Delivery templates</h2>
+      <p class="lead">The routines that make each new site easier to launch than the last. Each is kept short enough that a busy team will actually use it, and consistent enough to compare projects across the portfolio.</p>
+      <div class="toolbar noprint"><button class="btn" onclick="window.print()">Print / save as PDF</button></div>
+    </section>
+
+    <section class="box">
+      <h3>A · Project plan: scope, deliverables and acceptance criteria</h3>
+      <p class="small">Agreed with the customer at kickoff, so everyone knows what "done" means before the first flight.</p>
+      <div class="scroll"><table id="accept"></table></div>
+    </section>
+
+    <section class="box">
+      <h3>B · Site readiness checklist (complete before first flight)</h3>
+      <div class="twocol" id="ready"></div>
+    </section>
+
+    <section class="box">
+      <h3>C · RAID log</h3>
+      <p class="small">Risks, assumptions, issues and dependencies, reviewed weekly. Example entries shown.</p>
+      <div class="scroll"><table id="raid"></table></div>
+    </section>
+
+    <section class="box">
+      <h3>D · Project closeout and lessons learned</h3>
+      <div class="twocol">
+        <div>
+          <strong>Closeout checklist</strong>
+          <ul class="clean">
+            <li>All deliverables accepted in writing by the customer contact</li>
+            <li>Final invoice issued; scope changes reconciled with Finance</li>
+            <li>Data archived per contract retention terms; customer access confirmed</li>
+            <li>Site access badges and keys returned; GC notified of final flight</li>
+            <li>Actual cost and hours compared to the original estimate</li>
+            <li>Customer feedback collected; follow-on work passed to Business Development</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Lessons learned (three questions, 30 minutes)</strong>
+          <ul class="clean">
+            <li><b>Keep:</b> what worked that the next site should copy?</li>
+            <li><b>Change:</b> what cost us time, money or customer confidence?</li>
+            <li><b>Template update:</b> which checklist, estimate or plan changes because of it, and who updates it by when?</li>
+          </ul>
+          <p class="small">Lessons only count once a template changes. Otherwise the next team repeats them.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    Josh VanLandingham, PMP · Marysville (Columbus area), Ohio · <a href="mailto:joshvan81@aol.com">joshvan81@aol.com</a> · <a href="https://www.linkedin.com/in/josh-vanlandingham" target="_blank" rel="noopener">LinkedIn</a> · <a href="../">Main portfolio</a><br>
+    All data on this page is simulated for illustration. Site locations are real central Ohio communities; the projects and customers are fictional.
+  </div>
+</footer>
+
+<script>
+// ---------- Simulated data ----------
+const projects = [
+  { id:"CMH-01", name:"Data center campus", place:"New Albany", customer:"Customer A (general contractor)", cadence:"Weekly", contract:186000, budget:148000, actual:61200, etc:89400, pct:41,
+    stage:4, late:false, captured:"Dec 8", due:"Dec 12", next:"Dec 15", gsd:"1.8 cm", cov:"99.6%", rmse:"2.1 cm", quality:"g", schedule:"g", acceptedOnTime:"12 / 12",
+    outputs:["Orthomosaic and 3D site model","Progress vs. schedule by building pad","Stockpile volumes","Design overlay (foundations)"],
+    summary:"Pads 2 and 3 foundations tracking to the GC's schedule. Week 50 outputs accepted Friday, on time.",
+    issues:["Crane activity on Pad 3 limits the north flight line on Tuesdays; flights moved to Monday."],
+    decisions:["Confirm whether interior progress photos for Building 1 should be added (priced change request attached)."] },
+  { id:"CMH-02", name:"Distribution center", place:"Groveport", customer:"Customer B (developer)", cadence:"Biweekly", contract:64000, budget:51000, actual:29800, etc:24100, pct:56,
+    stage:3, late:true, captured:"Dec 3", due:"Dec 10", next:"Dec 17", gsd:"2.4 cm", cov:"97.1%", rmse:"4.6 cm", quality:"r", schedule:"r", acceptedOnTime:"6 / 7",
+    outputs:["Orthomosaic","Cut and fill vs. design grade","Progress photos"],
+    summary:"Dec 3 cut/fill report failed vertical accuracy check after two ground control points were disturbed by grading.",
+    issues:["Two ground control points lost to grading; re-survey booked Dec 15 with the customer's surveyor."],
+    decisions:["Choose: full report on Dec 18 after the re-survey, or the orthomosaic now and cut/fill on Dec 18."] },
+  { id:"CMH-03", name:"Hospital expansion", place:"Westerville", customer:"Customer C (owner's rep)", cadence:"Weekly", contract:92000, budget:74000, actual:38900, etc:36800, pct:52,
+    stage:5, late:false, captured:"Dec 9", due:"Dec 12", next:"Dec 16", gsd:"1.6 cm", cov:"99.8%", rmse:"1.9 cm", quality:"g", schedule:"g", acceptedOnTime:"11 / 11",
+    outputs:["Orthomosaic and 3D model","Facade progress photos","Schedule progress by area"],
+    summary:"Steel topping-out documented for the owner's board report. All deliverables accepted on time.",
+    issues:["Medical helicopter operations require a call to the hospital's helipad coordinator before each flight."],
+    decisions:[] },
+  { id:"CMH-04", name:"Mixed-use development", place:"Downtown Columbus", customer:"Customer D (developer)", cadence:"Weekly", contract:71000, budget:57000, actual:33100, etc:27300, pct:47,
+    stage:2, late:false, captured:"Dec 10", due:"Dec 15", next:"Dec 17", gsd:"1.7 cm", cov:"98.9%", rmse:"2.4 cm", quality:"g", schedule:"a", acceptedOnTime:"9 / 10",
+    outputs:["Orthomosaic and 3D model","Progress vs. schedule","Adjacent-property condition photos"],
+    summary:"Processing on schedule. Airspace authorization renewal is the main schedule risk for January.",
+    issues:["Site is in controlled airspace near the downtown helipad; authorization renews Jan 4."],
+    decisions:["Confirm weekend site access on Dec 19 in case weather cancels the Dec 17 flight."] },
+  { id:"CMH-05", name:"Utility-scale solar farm", place:"Madison County", customer:"Customer E (EPC contractor)", cadence:"Biweekly", contract:118000, budget:94000, actual:58700, etc:47900, pct:55,
+    stage:1, late:false, captured:"Dec 11", due:"Dec 18", next:"Dec 22", gsd:"2.9 cm", cov:"95.4%", rmse:"3.2 cm", quality:"a", schedule:"a", acceptedOnTime:"5 / 6",
+    outputs:["Orthomosaic of full site (1,100 acres)","Pile and racking install counts","Erosion control inspection"],
+    summary:"Site doubled in active area this month; capture now needs two flight days per cycle. Forecast is 12% over budget.",
+    issues:["Coverage 95.4% vs 98% target: wind cut the Dec 11 flight short on the east block."],
+    decisions:["Sign the change order for the added 480 acres ($14,500) so the next cycle covers the full site."] },
+  { id:"CMH-06", name:"Highway interchange", place:"Delaware County", customer:"Customer F (contractor)", cadence:"Weekly", contract:83000, budget:66000, actual:6400, etc:59600, pct:8,
+    stage:0, late:false, captured:"Dec 16 (first flight)", due:"Dec 21", next:"Dec 16", gsd:"n/a", cov:"n/a", rmse:"n/a", quality:"n", schedule:"g", acceptedOnTime:"Not started",
+    outputs:["Orthomosaic and 3D model","Earthwork quantities","Traffic-phase progress"],
+    summary:"Mobilizing. Site readiness checklist 9 of 11 complete; first flight Dec 16.",
+    issues:["Lane closures limit takeoff areas; launch sites agreed with the contractor's traffic control lead."],
+    decisions:["Name a single contact to accept deliverables."] },
+];
+const stages = ["Capture","Process","QC","Deliver","Accept"];
+const trend = [91,93,90,94,96,92,95,97,94,96,93,95];
+const weeks = ["Sep 21","Sep 28","Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16","Nov 23","Nov 30","Dec 7"];
+const days = ["Mon 14","Tue 15","Wed 16","Thu 17","Fri 18","Mon 21","Tue 22","Wed 23","Mon 28","Tue 29"];
+const flights = { "CMH-01":{0:"fl",5:"fl",8:"fl"}, "CMH-02":{3:"wx"}, "CMH-03":{2:"fl",7:"fl"}, "CMH-04":{3:"wx",9:"fl"}, "CMH-05":{6:"fl",7:"fl"}, "CMH-06":{2:"fl",8:"fl"} };
+const risks = [
+  ["CMH-02","Issue","Cut/fill accuracy failed QC after ground control points were disturbed","Processing lead","Re-survey Dec 15; customer to choose split delivery","Dec 14","r"],
+  ["CMH-05","Risk","Forecast 12% over budget from added acreage","Project manager","Change order $14,500 with customer for signature","Dec 18","r"],
+  ["CMH-04","Risk","Airspace authorization renewal could delay January flights","Regulatory","Renewal submitted Dec 1; fallback dates held","Dec 28","a"],
+  ["CMH-05","Risk","Winter wind days reduce coverage on large sites","Flight Operations","Second flight day pre-booked each cycle","Ongoing","a"],
+  ["CMH-01","Decision","Interior progress photos for Building 1: in scope or change request?","Customer A","Change request drafted with price and schedule","Dec 19","a"],
+  ["CMH-06","Dependency","Single acceptance contact needed from customer","Customer F","Requested at kickoff; follow-up sent","Dec 16","a"],
+];
+const changes = [
+  ["CO-05-01","CMH-05","Added 480 acres to monitored area","+$14,500","Pending signature","a"],
+  ["CO-01-02","CMH-01","Interior progress photos, Building 1","+$9,800","Drafted","n"],
+  ["CO-03-01","CMH-03","Monthly facade report for owner's board","+$6,200","Approved","g"],
+  ["CO-02-01","CMH-02","Extra flight after storm damage","+$2,400","Approved","g"],
+];
+const invoices = [
+  ["CMH-01","Q4 progress milestone","Dec 18","$46,500","Ready to invoice","a"],
+  ["CMH-03","Steel topping-out deliverables","Dec 12","$23,000","Invoiced","g"],
+  ["CMH-05","Monthly services, December","Dec 31","$19,600","Scheduled","n"],
+  ["CMH-02","Cut/fill report cycle 7","Dec 18","$8,000","On hold until accepted","r"],
+  ["CMH-06","Mobilization","Dec 21","$12,450","Scheduled","n"],
+  ["CMH-04","Monthly services, December","Dec 31","$11,800","Scheduled","n"],
+];
+const acceptance = [
+  ["Orthomosaic","Ground sample distance","≤ 2.0 cm/pixel (≤ 3.0 cm for sites over 500 acres)"],
+  ["Orthomosaic","Coverage of agreed site boundary","≥ 98%, no gaps over active work areas"],
+  ["3D model / surface","Accuracy at independent checkpoints","≤ 3 cm horizontal, ≤ 5 cm vertical (RMSE)"],
+  ["Volumes and cut/fill","Comparison to design surface","Customer design file version stated on every report"],
+  ["Progress report","Schedule comparison","Matches the GC's current schedule revision; differences called out"],
+  ["All deliverables","Delivery time","Within 3 business days of capture, unless agreed otherwise"],
+  ["All deliverables","Acceptance","Named customer contact accepts or returns comments within 5 business days"],
+];
+const readiness = [
+  ["Contract and scope","Signed contract, scope, deliverables and acceptance criteria agreed"],
+  ["Customer contacts","Single acceptance contact and site safety contact named"],
+  ["Airspace","Airspace checked; authorization requested where needed; nearby helipads and airports noted"],
+  ["Regulatory and safety approvals","Operation approved by the Regulatory and Safety teams"],
+  ["Site access","Badges, gate hours, launch and landing areas agreed with the GC"],
+  ["Site safety","Crew completed site safety orientation; PPE and site rules confirmed"],
+  ["Crane and equipment","Crane schedules and no-fly zones over active lifts agreed"],
+  ["Ground control","Ground control and checkpoints surveyed, photographed and recorded"],
+  ["Flight plan","Mission planned for required resolution and overlap; test flight done"],
+  ["Data handling","Processing workflow, storage and customer delivery portal set up"],
+  ["Budget and invoicing","Budget loaded, cost codes set up with Finance, invoicing milestones agreed"],
+];
+const raid = [
+  ["R-01","Risk","Winter weather reduces flyable days","Medium","High","Hold a backup flight day each cycle; agree weather-delay terms in contract","Flight Ops","Open"],
+  ["A-01","Assumption","Customer provides current design surfaces and schedule each month","High","Medium","Confirm at each monthly review; outputs state file versions used","PM","Monitoring"],
+  ["I-01","Issue","Ground control points disturbed by grading","High","High","Re-survey; add protected checkpoints outside grading areas","Processing","In progress"],
+  ["D-01","Dependency","GC crane schedule for no-fly windows","Medium","Medium","Weekly crane lookahead sent to flight crew every Friday","GC / PM","Open"],
+];
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const label = {g:"On track",a:"At risk",r:"Off track",n:"Not started"};
+const pill = (c,t) => `<span class="pill ${c}">${t || label[c]}</span>`;
+const kpi = (v,t) => `<div class="kpi"><strong>${v}</strong><span>${t}</span></div>`;
+
+// ---------- 1 portfolio ----------
+(function portfolio(){
+  const flightsNext = Object.values(flights).reduce((s,o)=>s+Object.keys(o).filter(k=>k<5).length,0);
+  const pending = projects.filter(p=>p.stage===4).length;
+  const late = projects.filter(p=>p.late).length;
+  const budget = projects.reduce((s,p)=>s+p.budget,0), eac = projects.reduce((s,p)=>s+p.actual+p.etc,0);
+  $("kpis").innerHTML =
+    kpi(projects.length,"Active sites") + kpi(flightsNext,"Flights planned this week") +
+    kpi(trend[trend.length-1]+"%","On-time delivery, last week") + kpi(pending,"Deliverables awaiting customer acceptance") +
+    kpi(late,"Cycles past due") + kpi(((eac-budget)/budget*100).toFixed(1)+"%","Portfolio forecast vs. budget");
+  let h = `<thead><tr><th>Site</th><th>Cadence</th><th>Latest cycle</th><th>Status</th><th>Data quality</th><th>Next flight</th><th>Schedule</th></tr></thead><tbody>`;
+  projects.forEach(p=>{
+    const st = stages.map((s,i)=>{
+      let c = i < p.stage ? "done" : i===p.stage ? (p.late ? "late":"now") : "";
+      if (p.stage===5 && i===4) c = "done";
+      return `<div class="stage ${c}">${s}</div>`;
+    }).join("");
+    const q = p.stage===2 ? pill("n","In QC") : p.quality==="n" ? pill("n","Pending") : pill(p.quality, p.quality==="g"?"Pass":p.quality==="a"?"Watch":"Fail");
+    h += `<tr><td><strong>${p.id}</strong> ${p.name}<div class="small">${p.place}</div></td><td>${p.cadence}</td>
+      <td>Captured ${p.captured}<div class="small">Due ${p.due}</div></td>
+      <td><div class="stages">${st}</div>${p.stage===5?'<div class="small">Accepted</div>':''}</td>
+      <td>${q}<div class="small">GSD ${p.gsd} · coverage ${p.cov}</div></td><td>${p.next}</td><td>${pill(p.schedule)}</td></tr>`;
+  });
+  $("pipeline").innerHTML = h + "</tbody>";
+
+  let c = `<div class="hd">Site</div>` + days.map(d=>`<div class="hd">${d}</div>`).join("");
+  projects.forEach(p=>{
+    c += `<div class="site">${p.id} ${p.place}</div>`;
+    days.forEach((d,i)=>{ const f = (flights[p.id]||{})[i]; c += `<div class="${f||"emp"}">${f? (f==="wx"?"Flight ⚠":"Flight") : ""}</div>`; });
+  });
+  $("cal").innerHTML = c;
+
+  // trend line
+  const W=380,H=250,L=38,R=10,T=16,B=34, min=85,max=100;
+  const x = i => L + i*(W-L-R)/(trend.length-1), y = v => T + (max-v)*(H-T-B)/(max-min);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="On-time delivery trend">`;
+  [85,90,95,100].forEach(v=>{ s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e9ef"/><text x="${L-6}" y="${y(v)+4}" font-size="11" fill="#5d6e82" text-anchor="end">${v}%</text>`; });
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(95)}" y2="${y(95)}" stroke="#1f7a4d" stroke-dasharray="5 4"/><text x="${L+4}" y="${y(95)+14}" font-size="11" fill="#1f7a4d">Target 95%</text>`;
+  s += `<polyline fill="none" stroke="#1769aa" stroke-width="2.5" points="${trend.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+  trend.forEach((v,i)=>{ s += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${v>=95?"#1769aa":"#fff"}" stroke="#1769aa" stroke-width="2"><title>Week of ${weeks[i]}: ${v}%</title></circle>`; });
+  [0,4,8,11].forEach(i=>{ s += `<text x="${x(i)}" y="${H-12}" font-size="11" fill="#5d6e82" text-anchor="${i===trend.length-1?"end":i===0?"start":"middle"}">${weeks[i]}</text>`; });
+  $("trend").innerHTML = s + `</svg>`;
+
+  let r = `<thead><tr><th>Site</th><th>Type</th><th>Description</th><th>Owner</th><th>Action</th><th>Due</th><th>Rating</th></tr></thead><tbody>`;
+  risks.forEach(k=>{ r += `<tr><td class="nw">${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td>${k[3]}</td><td>${k[4]}</td><td>${k[5]}</td><td>${pill(k[6], k[6]==="r"?"High":"Medium")}</td></tr>`; });
+  $("risks").innerHTML = r + "</tbody>";
+})();
+
+// ---------- 2 budget ----------
+(function budget(){
+  const tb = projects.reduce((s,p)=>s+p.budget,0), ta = projects.reduce((s,p)=>s+p.actual,0), te = projects.reduce((s,p)=>s+p.actual+p.etc,0), tc = projects.reduce((s,p)=>s+p.contract,0);
+  const toInvoice = 46500+19600+8000+12450+11800;
+  $("bkpis").innerHTML = kpi(money(tc),"Contract value") + kpi(money(tb),"Delivery budget") + kpi(money(ta),"Actual cost to date") +
+    kpi(money(te),"Forecast at completion") + kpi(((tc-te)/tc*100).toFixed(1)+"%","Forecast margin") + kpi(money(toInvoice),"To invoice, next 60 days");
+  // horizontal bars budget vs EAC
+  const W=760, row=38, L=210, R=90, T=20, H=T+projects.length*row+10, max=160000;
+  const sx = v => L + v*(W-L-R)/max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Budget versus forecast at completion by project">`;
+  [0,40000,80000,120000,160000].forEach(v=>{ s += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${T-6}" y2="${H-8}" stroke="#eef2f6"/><text x="${sx(v)}" y="${T-8}" font-size="10.5" fill="#5d6e82" text-anchor="middle">${v?("$"+v/1000+"K"):"$0"}</text>`; });
+  projects.forEach((p,i)=>{
+    const eac = p.actual+p.etc, v=(eac-p.budget)/p.budget, col = v>0.10?"#a3302a":v>0.05?"#b07400":"#1769aa", yy = T+i*row+8;
+    s += `<text x="${L-10}" y="${yy+13}" font-size="12.5" fill="#203044" text-anchor="end">${p.id} ${p.place}</text>`;
+    s += `<rect x="${L}" y="${yy}" width="${sx(p.actual)-L}" height="18" fill="${col}" rx="2"><title>Actual to date ${money(p.actual)}</title></rect>`;
+    s += `<rect x="${sx(p.actual)}" y="${yy}" width="${sx(eac)-sx(p.actual)}" height="18" fill="${col}" opacity=".35" rx="2"><title>Estimate to complete ${money(p.etc)}</title></rect>`;
+    s += `<line x1="${sx(p.budget)}" x2="${sx(p.budget)}" y1="${yy-4}" y2="${yy+22}" stroke="#102b49" stroke-width="2.5"><title>Budget ${money(p.budget)}</title></line>`;
+    s += `<text x="${sx(Math.max(eac,p.budget))+8}" y="${yy+13}" font-size="12" fill="${col}" font-weight="bold">${v>=0?"+":""}${(v*100).toFixed(1)}%</text>`;
+  });
+  s += `</svg>`;
+  $("bchart").innerHTML = s + `<div class="legend"><span><i style="background:#1769aa"></i>Actual cost to date</span><span><i style="background:#1769aa;opacity:.35"></i>Estimate to complete</span><span><i style="background:#102b49;width:3px"></i>Budget</span><span>Label: forecast vs. budget</span></div>`;
+  let h = `<thead><tr><th>Project</th><th class="num">Contract</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Forecast at completion</th><th class="num">Variance</th><th class="num">% complete</th><th>Status</th></tr></thead><tbody>`;
+  projects.forEach(p=>{ const e=p.actual+p.etc, v=(e-p.budget)/p.budget, c=v>0.10?"r":v>0.05?"a":"g";
+    h += `<tr><td><strong>${p.id}</strong> ${p.name}</td><td class="num">${money(p.contract)}</td><td class="num">${money(p.budget)}</td><td class="num">${money(p.actual)}</td><td class="num">${money(e)}</td><td class="num">${v>=0?"+":""}${(v*100).toFixed(1)}%</td><td class="num">${p.pct}%</td><td>${pill(c)}</td></tr>`; });
+  h += `<tr><td><strong>Portfolio</strong></td><td class="num"><strong>${money(tc)}</strong></td><td class="num"><strong>${money(tb)}</strong></td><td class="num"><strong>${money(ta)}</strong></td><td class="num"><strong>${money(te)}</strong></td><td class="num"><strong>+${((te-tb)/tb*100).toFixed(1)}%</strong></td><td></td><td></td></tr>`;
+  $("btable").innerHTML = h + "</tbody>";
+  let c = `<thead><tr><th>ID</th><th>Site</th><th>Change</th><th class="num">Value</th><th>Status</th></tr></thead><tbody>`;
+  changes.forEach(k=>{ c += `<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td class="num">${k[3]}</td><td>${pill(k[5],k[4])}</td></tr>`; });
+  $("changes").innerHTML = c + "</tbody>";
+  let iv = `<thead><tr><th>Site</th><th>Milestone</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>`;
+  invoices.forEach(k=>{ iv += `<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td class="num">${k[3]}</td><td>${pill(k[5],k[4])}</td></tr>`; });
+  $("invoices").innerHTML = iv + "</tbody>";
+})();
+
+// ---------- 3 report ----------
+(function report(){
+  const sel = $("rsel");
+  projects.forEach((p,i)=>{ sel.innerHTML += `<option value="${i}">${p.id} ${p.name}, ${p.place}</option>`; });
+  function draw(i){
+    const p = projects[i], e=p.actual+p.etc, v=(e-p.budget)/p.budget;
+    const qrow = (k,val,tgt) => `<tr><td>${k}</td><td class="num">${val}</td><td>${tgt}</td></tr>`;
+    $("rep").innerHTML = `
+      <div class="report-head">
+        <div><div class="small">Monthly project review · December 2026 · simulated</div><h2 style="margin:4px 0">${p.name}, ${p.place}</h2><div class="small">${p.customer} · ${p.id} · ${p.cadence} capture</div></div>
+        <div class="rag"><div>Schedule ${pill(p.schedule)}</div><div style="margin-top:4px">Data quality ${p.stage===2?pill("n","In QC"):p.quality==="n"?pill("n","Pending"):pill(p.quality,p.quality==="g"?"Pass":p.quality==="a"?"Watch":"Fail")}</div><div style="margin-top:4px">Deliverables accepted on time: <strong>${p.acceptedOnTime}</strong></div></div>
+      </div>
+      <h3>Summary</h3><p>${p.summary}</p>
+      <div class="twocol">
+        <div><h3>Deliverables this cycle</h3><ul class="clean">${p.outputs.map(o=>`<li>${o}</li>`).join("")}</ul>
+          <p class="small">Captured ${p.captured} · due ${p.due} · next flight ${p.next}</p></div>
+        <div><h3>Data quality checks</h3><table><thead><tr><th>Check</th><th class="num">Result</th><th>Target</th></tr></thead><tbody>
+          ${qrow("Ground sample distance",p.gsd,"≤ 2.0 cm")}${qrow("Site coverage",p.cov,"≥ 98%")}${qrow("Checkpoint accuracy (vertical)",p.rmse,"≤ 5 cm; ≤ 3 cm for cut/fill")}</tbody></table></div>
+      </div>
+      <div class="twocol" style="margin-top:14px">
+        <div><h3>Issues and actions</h3><ul class="clean">${p.issues.map(o=>`<li>${o}</li>`).join("") || "<li>None this period</li>"}</ul></div>
+        <div><h3>Decisions needed from you</h3><ul class="clean">${p.decisions.map(o=>`<li>${o}</li>`).join("") || "<li>None this period</li>"}</ul></div>
+      </div>
+      <h3 style="margin-top:14px">Commercial</h3>
+      <p>Contract ${money(p.contract)} · ${p.pct}% of contracted work delivered · approved scope changes listed on the next invoice. ${v>0.05?"We are tracking higher delivery effort than planned and have proposed a scope change for your review.":"No scope changes pending."}</p>
+      <p class="small">Prepared by Josh VanLandingham, PMP, project manager. Simulated example.</p>`;
+  }
+  sel.onchange = () => draw(sel.value);
+  sel.value = 1; draw(1);
+})();
+
+// ---------- 4 templates ----------
+(function templates(){
+  let a = `<thead><tr><th>Deliverable</th><th>Measure</th><th>Acceptance criterion (example)</th></tr></thead><tbody>`;
+  acceptance.forEach(k=>{ a += `<tr><td><strong>${k[0]}</strong></td><td>${k[1]}</td><td>${k[2]}</td></tr>`; });
+  $("accept").innerHTML = a + "</tbody>";
+  const half = Math.ceil(readiness.length/2);
+  const col = list => `<table class="check"><tbody>${list.map((k,i)=>`<tr><td>☐</td><td><strong>${k[0]}</strong><div class="small">${k[1]}</div></td></tr>`).join("")}</tbody></table>`;
+  $("ready").innerHTML = col(readiness.slice(0,half)) + col(readiness.slice(half));
+  let r = `<thead><tr><th>ID</th><th>Type</th><th>Description</th><th>Likelihood</th><th>Impact</th><th>Response</th><th>Owner</th><th>Status</th></tr></thead><tbody>`;
+  raid.forEach(k=>{ r += `<tr>${k.map(x=>`<td>${x}</td>`).join("")}</tr>`; });
+  $("raid").innerHTML = r + "</tbody>";
+})();
+
+// ---------- tabs ----------
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id===b.dataset.tab));
+  history.replaceState(null,"","#"+b.dataset.tab);
+}));
+const start = location.hash.slice(1);
+if (start && document.getElementById(start)) document.querySelector(`.tab[data-tab="${start}"]`).click();
+</script>
+</body>
+</html>
