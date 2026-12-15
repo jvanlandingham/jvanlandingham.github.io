@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAS Field Programs | Josh VanLandingham, PMP</title>
+<meta name="description" content="Work samples by Josh VanLandingham, PMP: a simulated regional UAS field program with dashboard, deployment package, training tracker and escalation process.">
+<style>
+  :root {
+    --navy: #102b49; --blue: #1769aa; --ink: #203044; --muted: #5d6e82; --line: #dce4ec;
+    --bg: #f4f7fa; --tint: #edf5fc; --card: #fff;
+    --green: #1f7a4d; --green-bg: #e3f3ea; --amber: #8a5a00; --amber-bg: #fff1d6; --red: #a3302a; --red-bg: #fbe7e5; --gray-bg: #eef1f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  .container { width: min(1180px, 94%); margin: auto; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color: #fff; padding: 46px 0 30px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; color: #a9c9e6; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 12px 0 10px; }
+  .intro { max-width: 860px; font-size: 17px; color: #d9e6f3; margin: 0 0 16px; }
+  .notice { display: inline-block; background: #234663; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #e8f0f8; }
+  .back { color: #a9c9e6; font-size: 14px; text-decoration: none; }
+  nav.tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .tabs-inner { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 0; }
+  .tab { border: 0; background: none; font: bold 14px Arial, sans-serif; color: var(--navy); padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .tab:hover:not([aria-selected="true"]) { background: var(--tint); }
+  main { padding: 24px 0 40px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  section.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: clamp(18px, 3vw, 30px); margin: 0 0 22px; }
+  h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 6px; color: var(--navy); }
+  h3 { font-size: 17px; margin: 0 0 10px; color: var(--navy); }
+  .lead { color: #43566c; max-width: 900px; margin: 0 0 18px; }
+  .asof { font-size: 13px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 16px 0 4px; }
+  .kpi { background: var(--tint); border-radius: 9px; padding: 14px; }
+  .kpi strong { display: block; font-size: 24px; color: var(--navy); line-height: 1.2; }
+  .kpi span { font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--tint); color: var(--navy); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; white-space: nowrap; }
+  td.nw, #raid td:first-child, #changes td:nth-child(-n+2), #invoices td:first-child, #invoices td:nth-child(3) { white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 12px; font-weight: bold; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
+  .g { background: var(--green-bg); color: var(--green); }
+  .a { background: var(--amber-bg); color: var(--amber); }
+  .r { background: var(--red-bg); color: var(--red); }
+  .n { background: var(--gray-bg); color: var(--muted); }
+  .stages { display: flex; gap: 3px; min-width: 300px; }
+  .stage { flex: 1; font-size: 11px; text-align: center; padding: 4px 2px; border-radius: 4px; background: var(--gray-bg); color: var(--muted); }
+  .stage.done { background: #cfe3f5; color: var(--navy); }
+  .stage.now { background: var(--blue); color: #fff; font-weight: bold; }
+  .stage.late { background: var(--red); color: #fff; font-weight: bold; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: 170px repeat(10, 1fr); gap: 3px; font-size: 12px; min-width: 760px; }
+  .cal div { padding: 6px 4px; border-radius: 4px; text-align: center; }
+  .cal .hd { background: var(--tint); color: var(--navy); font-weight: bold; }
+  .cal .site { text-align: left; font-weight: bold; color: var(--navy); background: #fafcfe; }
+  .cal .fl { background: var(--blue); color: #fff; font-weight: bold; }
+  .cal .wx { background: var(--amber-bg); color: var(--amber); font-weight: bold; }
+  .cal .emp { background: #f7f9fb; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  ul.clean { padding-left: 18px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 6px; }
+  .why { border-left: 4px solid var(--blue); background: var(--tint); padding: 12px 16px; margin-top: 16px; font-size: 14.5px; }
+  svg text { font-family: Arial, sans-serif; }
+  .report { max-width: 900px; margin: auto; }
+  .report-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--navy); padding-bottom: 12px; margin-bottom: 14px; }
+  .rag { font-size: 14px; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .btn { display: inline-block; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 6px; padding: 7px 12px; font: bold 13px Arial, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--tint); }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  select { font: 14px Arial, sans-serif; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .check td:first-child { width: 28px; }
+  .tick { color: var(--green); font-weight: bold; }
+  footer { background: var(--navy); color: #d9e6f3; padding: 24px 0; font-size: 13px; }
+  footer a { color: #fff; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .grid2, .twocol { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, nav.tabs, footer, .toolbar, .noprint { display: none !important; }
+    body { background: #fff; }
+    .panel { display: none !important; }
+    .panel.active { display: block !important; }
+    section.box { border: 0; padding: 0; }
+  }
+  .panel { scroll-margin-top: 600px; }
+  .cal .pr { background: #cfe3f5; color: var(--navy); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .steps div { background: var(--tint); border-radius: 8px; padding: 14px; font-size: 14px; }
+  .steps strong { display: block; color: var(--navy); margin-bottom: 4px; }
+  .grid2 > *, .twocol > * { min-width: 0; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="back" href="../">← jvanlandingham.github.io</a>
+    <div class="eyebrow" style="margin-top:14px">Work samples · Regional UAS field programs</div>
+    <h1>UAS Field Programs: Regional Operating Kit</h1>
+    <p class="intro">How I would run a North American field team that demonstrates, deploys, trains and supports small unmanned aircraft systems (UAS) for public safety, government and enterprise customers. Built by Josh VanLandingham, PMP.</p>
+    <div class="notice">Independent work sample. All customers, people, cases and figures are simulated. Not affiliated with or endorsed by any company or agency.</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="container tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="dashboard" aria-selected="true">1 · Regional dashboard</button>
+    <button class="tab" role="tab" data-tab="deployment" aria-selected="false">2 · Deployment package</button>
+    <button class="tab" role="tab" data-tab="training" aria-selected="false">3 · Training &amp; qualification</button>
+    <button class="tab" role="tab" data-tab="escalation" aria-selected="false">4 · Troubleshooting &amp; escalation</button>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="panel active" id="dashboard">
+    <section class="box">
+      <h2>Regional field programs</h2>
+      <p class="asof">Simulated weekly snapshot · week of Jan 11, 2027</p>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <section class="box">
+      <h3>Customer programs by stage</h3>
+      <p class="small" style="margin-top:-4px">The highlighted stage is where each customer is today. Red means the next milestone is past due.</p>
+      <div class="scroll"><table id="programs"></table></div>
+    </section>
+    <section class="box">
+      <h3>Field team calendar, next two weeks</h3>
+      <div class="scroll"><div class="cal" id="cal"></div></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Customer engagement</span><span><i style="background:#cfe3f5"></i>Preparation or follow-up</span><span><i style="background:#f7f9fb;border:1px solid var(--line)"></i>Available</span></div>
+      <p class="small">Every engagement has a preparation day before it and a follow-up day after it.</p>
+    </section>
+    <section class="box">
+      <h3>Who gets field time next</h3>
+      <p class="small" style="margin-top:-4px">Open requests scored 1 to 5 on four factors, then matched to the nearest available Field Executive. Weights: strategic value 35%, customer commitment 30%, urgency 20%, complexity 15%.</p>
+      <div class="scroll"><table id="requests"></table></div>
+    </section>
+    <section class="box">
+      <h3>Risks and decisions due</h3>
+      <div class="scroll"><table id="risks"></table></div>
+      <div class="why"><strong>How I use this view:</strong> one page for the weekly review with the field team and Sales. Every red item leaves the meeting with an owner and a date, and Sales stays the owner of the customer relationship and the commercial outcome.</div>
+    </section>
+  </div>
+
+  <div class="panel" id="deployment">
+    <section class="box">
+      <h2>Deployment package: Customer C, county sheriff</h2>
+      <p class="lead">One package per customer, opened at the first evaluation and kept current through sustainment. A new Field Executive should be able to read it and take over the account the same day.</p>
+      <div class="toolbar noprint"><button class="btn" onclick="window.print()">Print / save as PDF</button></div>
+      <div class="twocol">
+        <div><h3>Mission scope</h3><ul class="clean"><li>Search and rescue, daytime and night</li><li>Scene overview for patrol supervisors</li><li>Crash and scene documentation</li></ul><p class="small">Out of scope for this deployment: indoor flight and operations over crowds.</p></div>
+        <div><h3>Fleet and software baseline</h3><div class="scroll"><table id="fleet"></table></div></div>
+      </div>
+    </section>
+    <section class="box"><h3>End-user map</h3><p class="small">Who uses the system, where, and how ready they are. Names are kept in the controlled copy only.</p><div class="scroll"><table id="usermap"></table></div></section>
+    <section class="box"><h3>Site readiness checklist (completed before deployment day)</h3><div class="twocol" id="ready"></div></section>
+    <section class="box"><h3>Acceptance criteria</h3><p class="small">Agreed with the customer before the first training day, so everyone knows what "ready" means.</p><div class="scroll"><table id="accept"></table></div></section>
+    <div class="grid2">
+      <section class="box"><h3>90-day sustainment plan</h3><div class="scroll"><table id="sustain"></table></div></section>
+      <section class="box"><h3>Closeout report</h3><ul class="clean"><li>Acceptance criteria met, with evidence and customer sign-off</li><li>Open issues, owners and dates</li><li>Systems and accessories handed over, by serial number</li><li>Operators qualified, and who still needs training</li><li>Support path tested by the customer, not just explained</li><li>Expansion needs passed to Sales</li><li>Which checklist or training module changes because of this deployment</li></ul></section>
+    </div>
+  </div>
+
+  <div class="panel" id="training">
+    <section class="box">
+      <h2>Training and qualification</h2>
+      <p class="lead">Training ends when people can do the job without us. The plan starts with what each role needs, then builds the customer's own instructors so skills last after the field team leaves.</p>
+      <div class="kpis" id="tkpis"></div>
+    </section>
+    <section class="box"><h3>Training path by role</h3><div class="scroll"><table id="courses"></table></div></section>
+    <section class="box">
+      <h3>Operator qualification tracker</h3>
+      <div class="toolbar noprint"><label for="csel"><strong>Customer:</strong></label><select id="csel"></select></div>
+      <div class="scroll"><table id="quals"></table></div>
+      <p class="small">Qualification lasts 12 months here. Refresher training is flagged 60 days before it lapses. Status is as of Jan 11, 2027.</p>
+    </section>
+    <div class="grid2">
+      <section class="box"><h3>Practical check, scored by an instructor</h3><div class="scroll"><table id="checkride"></table></div></section>
+      <section class="box"><h3>Train-the-trainer sign-off</h3><ul class="clean"><li>Holds a current operator qualification</li><li>Observes one full course</li><li>Teaches one course with a Field Executive watching</li><li>Runs the practical check and scores it within one point of the Field Executive</li><li>Can stop a flight for safety, and has shown it</li></ul><div class="why"><strong>Where this comes from:</strong> I moved 130+ Honda engineers onto a new platform with hands-on training, manuals and videos, and trained about 8 support members to safely operate and troubleshoot our autonomous ATVs.</div></section>
+    </div>
+  </div>
+
+  <div class="panel" id="escalation">
+    <section class="box">
+      <h2>Troubleshooting and escalation</h2>
+      <p class="lead">The goal is to fix what can be fixed in the field, and to send engineering a case they can act on the first time. Targets below are examples to agree with Support before launch.</p>
+      <div class="scroll"><table id="sev"></table></div>
+    </section>
+    <section class="box"><h3>First-line field diagnosis</h3><div class="steps" id="steps"></div></section>
+    <div class="grid2">
+      <section class="box"><h3>Evidence required to escalate</h3><ul class="clean"><li>Aircraft and controller serial numbers</li><li>Firmware and app versions</li><li>Flight logs and the time of the event</li><li>Location type, weather and radio environment</li><li>Steps to reproduce, and how often it happens</li><li>What was already tried, and the result</li><li>Photos or video of any damage</li><li>Effect on the customer's operations</li></ul></section>
+      <section class="box"><h3>A case closes only when</h3><ul class="clean"><li>The cause is known, or the workaround is documented and accepted</li><li>The fix is confirmed on the customer's own system</li><li>The customer contact agrees it is resolved</li><li>The troubleshooting guide is updated if the problem could happen again</li></ul><p class="small">Repairs and returns go to Support. The Field Executive still owns the customer update until the case closes.</p></section>
+    </div>
+    <section class="box"><h3>Open and recent cases</h3><div class="scroll"><table id="cases"></table></div></section>
+    <section class="box"><h3>Customer feedback that changes something</h3><p class="small">Field observations are grouped monthly and sent to the team that can act on them.</p><div class="scroll"><table id="voc"></table></div></section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    Josh VanLandingham, PMP · Marysville (Columbus area), Ohio · <a href="mailto:joshvan81@aol.com">joshvan81@aol.com</a> · <a href="https://www.linkedin.com/in/joshvanlandingham" target="_blank" rel="noopener">LinkedIn</a> · <a href="../">Main portfolio</a><br>
+    All data on this page is simulated for illustration. Customers are fictional. Aviation rules change, so confirm current FAA and Transport Canada requirements before any flight.
+  </div>
+</footer>
+
+<script>
+// ---------- Simulated data ----------
+const TODAY = new Date(2027,0,11);
+const stages = ["Evaluate","Prepare","Deploy","Train","Accept","Sustain"];
+const programs = [
+  {c:"Customer A",t:"City police department",r:"Midwest US",fe:"FE East",s:5,sys:6,ready:6,q:11,plan:12,next:"Quarterly readiness review",due:"Jan 20",st:"g"},
+  {c:"Customer B",t:"State emergency management",r:"Southeast US",fe:"FE East",s:0,sys:2,ready:2,q:0,plan:8,next:"Evaluation report to customer",due:"Jan 22",st:"g"},
+  {c:"Customer C",t:"County sheriff",r:"Mountain West US",fe:"FE West",s:3,sys:4,ready:4,q:5,plan:10,next:"Second operator course",due:"Jan 13",st:"g"},
+  {c:"Customer D",t:"Fire and rescue district",r:"Pacific US",fe:"FE West",s:4,sys:3,ready:2,q:6,plan:6,next:"Acceptance sign-off",due:"Jan 8",st:"r",late:true},
+  {c:"Customer E",t:"Federal land agency",r:"Southwest US",fe:"FE Central",s:1,sys:8,ready:5,q:0,plan:16,next:"Site readiness complete",due:"Jan 22",st:"a"},
+  {c:"Customer F",t:"Electric utility",r:"Central US",fe:"FE Central",s:5,sys:5,ready:5,q:7,plan:9,next:"Refresher training",due:"Jan 27",st:"a"},
+  {c:"Customer G",t:"Provincial police service",r:"Ontario, Canada",fe:"FE Canada",s:2,sys:4,ready:4,q:2,plan:10,next:"Deployment week",due:"Jan 18",st:"g"},
+];
+const days = ["Mon 11","Tue 12","Wed 13","Thu 14","Fri 15","Mon 18","Tue 19","Wed 20","Thu 21","Fri 22"];
+const cal = {
+  "FE East":{5:["p","Prep A"],6:["p","Travel A"],7:["e","Cust. A"],8:["p","Follow-up A"],9:["p","Report B"]},
+  "FE Central":{0:["p","Prep E"],1:["e","Cust. E"],2:["e","Cust. E"],3:["p","Follow-up E"],9:["p","Prep F"]},
+  "FE West":{0:["p","Prep C"],2:["e","Cust. C"],3:["e","Cust. C"],4:["p","Follow-up C"],1:["p","Travel C"],5:["p","Prep D"],6:["e","Cust. D"],7:["p","Follow-up D"]},
+  "FE Canada":{3:["p","Prep G"],4:["p","Travel G"],5:["e","Cust. G"],6:["e","Cust. G"],7:["e","Cust. G"],8:["e","Cust. G"],9:["p","Follow-up G"]},
+};
+const requests = [
+  ["Customer H, state police","Demonstration for a planned tender",5,4,4,3,"FE East","Jan 13–14"],
+  ["Customer E, federal land agency","Extra readiness visit before deployment",4,5,4,4,"FE Central","Jan 20"],
+  ["Customer J, pipeline operator","Evaluation flights",3,2,2,4,"FE Central","February"],
+  ["Customer K, city fire department","Introductory demonstration",2,2,3,1,"FE West","Virtual first"],
+];
+const risks = [
+  ["Customer D","Issue","Acceptance is late: one aircraft is grounded with a gimbal fault","FE West","Loaner confirmed; repeat the failed check on Jan 19","Jan 19","r"],
+  ["Customer E","Risk","3 of 8 systems are not configured before readiness review","FE Central","Configure remotely by Jan 15; ship spares if not done","Jan 15","a"],
+  ["Customer F","Risk","Two operators lapse before their refresher is booked","FE Central","Move the refresher up, or limit both to supervised flight","Jan 14","a"],
+  ["Customer H","Decision","Support the demonstration now, or wait for the tender release?","Sales","Recommend going now: FE East is open Jan 13–14","Jan 12","a"],
+  ["Customer G","Dependency","Pilot certificates and flight approvals confirmed for Canadian sites","FE Canada","Customer pilots fly; confirm paperwork before travel","Jan 14","a"],
+];
+const fleet = [["Aircraft","4 systems, 3 batteries each"],["Aircraft firmware","Baseline 2.4, same on all 4"],["Controller app","Baseline 5.1, automatic updates off"],["Accessories","2 vehicle chargers, 1 spares kit"],["Data handling","Stored on agency-controlled media"],["Next baseline review","Feb 15, with release notes"]];
+const usermap = [
+  ["Patrol","Main office","Operators","4","3 qualified, 1 in training","Shift sergeant"],
+  ["Search and rescue","North station","Operators","4","2 qualified, 2 booked Jan 13","Team lead"],
+  ["Crash investigation","Main office","Operators","2","Both booked Jan 13","Unit supervisor"],
+  ["Program office","Main office","Program owner","1","Briefed on support path and records","UAS coordinator"],
+  ["Information technology","Main office","Administrator","1","Network and storage set up","IT manager"],
+];
+const ready = [
+  ["Customer owner","One person owns the program after handover"],["Mission scope","Uses, limits and success measures agreed in writing"],
+  ["Flight authority","Agency's operating approval and pilot certificates confirmed"],["Airspace","Training and operating sites checked; authorization in place"],
+  ["Registration","Aircraft registered, and Remote ID status confirmed"],["Fleet","All aircraft inspected, charged and on the same firmware"],
+  ["Data and network","Storage, accounts and security rules approved by IT"],["Training site","Outdoor area, classroom and weather backup date booked"],
+  ["Safety","Emergency plan, roles and stop-flight rule briefed"],["Support path","Contacts and hours confirmed with a test call"],
+];
+const accept = [
+  ["Fleet","All 4 systems pass the inspection and function check","Signed checklist","Met"],
+  ["Operators","At least 8 of 10 operators qualified","Training tracker","5 of 10"],
+  ["Mission","Crew completes a search scenario from call to landing without help","Scenario score sheet","Jan 14"],
+  ["Data","Photos and logs reach agency storage, and can be found again","Retrieval test","Met"],
+  ["Support","Customer opens a test case and gets a reply on target","Case record","Met"],
+  ["Ownership","UAS coordinator runs one readiness review alone","Review notes","Jan 28"],
+];
+const sustain = [["Week 2","Call with the coordinator: usage, problems, questions"],["Day 30","Usage and fleet readiness review; fix gaps"],["Day 60","Site visit, skills check, firmware review"],["Day 90","Customer runs the review; agree on the next quarter"],["Ongoing","Monthly fleet report, yearly refresher, renewal notice to Sales 6 months out"]];
+const courses = [
+  ["Program owner","Program management basics","Half day","Runs a readiness review alone"],
+  ["Operator","Systems, safety and basic flight","2 days","Written check 80%, practical check passed"],
+  ["Operator","Mission scenarios, day and night","1 day","Completes 2 scenarios without help"],
+  ["Maintainer","Inspection, batteries, updates and logs","1 day","Finds 3 planted faults and pulls a log"],
+  ["Instructor","Train the trainer","2 days","Teaches one course while observed"],
+  ["All qualified","Yearly refresher","Half day","Practical check passed again"],
+];
+// customer, id, role, unit, date qualified (null = not yet), score
+const quals = [
+  ["Customer C","C-01","Operator","Patrol","2026-12-09",92],["Customer C","C-02","Operator","Patrol","2026-12-09",88],["Customer C","C-03","Instructor","Patrol","2026-12-10",95],
+  ["Customer C","C-04","Operator","Search and rescue","2026-12-10",84],["Customer C","C-05","Operator","Search and rescue","2026-12-10",90],["Customer C","C-06","Operator","Patrol",null,74],
+  ["Customer F","F-01","Instructor","Line inspection","2026-06-16",94],["Customer F","F-02","Operator","Line inspection","2026-01-20",86],["Customer F","F-03","Operator","Storm response","2026-01-21",83],
+  ["Customer F","F-04","Operator","Storm response","2026-03-04",89],["Customer F","F-05","Maintainer","Fleet","2026-06-17",91],
+  ["Customer A","A-01","Instructor","Patrol","2026-08-12",96],["Customer A","A-02","Operator","Patrol","2026-08-13",87],["Customer A","A-03","Operator","Traffic","2026-01-06",85],
+];
+const checkride = [["Preflight and site assessment","Required"],["Controlled flight and landing","Required"],["Lost link and low battery response","Required"],["Communication with the crew","Scored 1–5"],["Mission result","Scored 1–5"],["Post-flight log and data handling","Scored 1–5"]];
+const sev = [
+  ["1 · Safety","r","Injury, loss of control or flyaway","Stop flying now; call the Programs Manager","30 minutes","Every 4 hours","Programs Manager"],
+  ["2 · Mission down","r","Customer cannot perform its mission","Loaner or workaround, then escalate","2 hours","Daily","Field Executive"],
+  ["3 · Degraded","a","Works with limits, or a fault comes and goes","Capture logs, reproduce, document a workaround","1 business day","Twice a week","Field Executive"],
+  ["4 · Question","n","How-to, minor defect or request","Answer, or add to the guide","2 business days","At closure","Support"],
+];
+const steps = [["Make it safe","Stop flying, secure the aircraft and battery, and record the time."],["Describe it","What happened, what was expected, and what changed recently."],["Check the basics","Batteries, propellers, firmware match, storage, interference and weather."],["Capture","Save logs before restarting or updating anything."],["Reproduce","Repeat safely on the same system, then on a known good one."],["Decide","Fix, document a workaround, or escalate with the evidence list."]];
+const cases = [
+  ["101","Customer D","2","Gimbal error at startup on one aircraft","2027-01-07",null,"Support","Loaner confirmed; unit in repair"],
+  ["102","Customer F","3","Video drops near a substation","2027-01-05",null,"Engineering","Logs sent; keep more distance as a workaround"],
+  ["103","Customer C","4","How to export logs in bulk","2027-01-08","2027-01-11","FE West","Added to the troubleshooting guide"],
+  ["100","Customer A","3","Battery shows the wrong charge in cold weather","2026-12-14","2026-12-22","FE East","Warm-up step added to the preflight checklist"],
+];
+const voc = [
+  ["3 customers","Operators forget how to pull logs","Training","One-page log card added to the operator course","Done","g"],
+  ["2 customers","Cold batteries surprise crews","Documentation","Cold weather section in the preflight checklist","Done","g"],
+  ["2 customers","Want to see who is due for a refresher","Programs","Monthly list to each UAS coordinator","Starts Feb 1","a"],
+  ["1 customer","Wants drone video in its dispatch software","SDK and Solutions","Use case written up for review","In review","n"],
+];
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const label = {g:"On track",a:"At risk",r:"Off track",n:"Info"};
+const pill = (c,t) => `<span class="pill ${c}">${t||label[c]}</span>`;
+const kpi = (v,t) => `<div class="kpi"><strong>${v}</strong><span>${t}</span></div>`;
+const tbl = (id,head,rows) => { $(id).innerHTML = (head?`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>`:"") + `<tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`; };
+const D = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const fmt = d => d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const dayGap = (a,b) => Math.round((b-a)/864e5);
+const sum = (a,f) => a.reduce((s,x)=>s+f(x),0);
+// ---------- 1 dashboard ----------
+const sys=sum(programs,p=>p.sys), rdy=sum(programs,p=>p.ready), q=sum(programs,p=>p.q), pl=sum(programs,p=>p.plan);
+$("kpis").innerHTML = kpi(programs.length,"Customer programs") + kpi(Math.round(rdy/sys*100)+"%",`Fleet ready (${rdy} of ${sys} systems)`) + kpi(`${q} / ${pl}`,"Operators qualified vs. plan") +
+  kpi(programs.filter(p=>p.late).length,"Milestones past due") + kpi(cases.filter(c=>!c[5]).length,"Open support cases") + kpi(Object.values(cal).reduce((s,o)=>s+Object.values(o).filter(v=>v[0]==="e").length,0),"Customer days booked, next two weeks");
+tbl("programs",["Customer","Field lead","Stage","Fleet ready","Operators","Next milestone","Status"],programs.map(p=>[
+  `<strong>${p.c}</strong><div class="small">${p.t}<br>${p.r}</div>`,p.fe,
+  `<div class="stages">${stages.map((s,i)=>`<div class="stage ${i<p.s?"done":i===p.s?(p.late?"late":"now"):""}">${s}</div>`).join("")}</div>`,
+  `${p.ready} of ${p.sys}`,`${p.q} of ${p.plan}`,`${p.next}<div class="small">${p.late?"Was due":"Due"} ${p.due}</div>`,pill(p.st)]));
+$("cal").innerHTML = `<div class="hd">Field Executive</div>`+days.map(d=>`<div class="hd">${d}</div>`).join("")+Object.entries(cal).map(([n,o])=>`<div class="site">${n}</div>`+days.map((d,i)=>o[i]?`<div class="${o[i][0]==="e"?"fl":"pr"}">${o[i][1]}</div>`:`<div class="emp"></div>`).join("")).join("");
+const score = r => r[2]*.35+r[3]*.30+r[4]*.20+r[5]*.15;
+tbl("requests",["Request","Type","Strategic","Commitment","Urgency","Complexity","Score","Assigned","When"],[...requests].sort((a,b)=>score(b)-score(a)).map(r=>[`<strong>${r[0]}</strong>`,r[1],r[2],r[3],r[4],r[5],`<strong>${score(r).toFixed(1)}</strong>`,r[6],r[7]]));
+tbl("risks",["Customer","Type","Description","Owner","Action","Due","Rating"],risks.map(r=>[`<span style="white-space:nowrap">${r[0]}</span>`,r[1],r[2],r[3],r[4],`<span style="white-space:nowrap">${r[5]}</span>`,pill(r[6],r[6]==="r"?"High":"Medium")]));
+// ---------- 2 deployment ----------
+tbl("fleet",null,fleet.map(r=>[`<strong>${r[0]}</strong>`,r[1]]));
+tbl("usermap",["Unit","Location","Role","People","Training status","Contact"],usermap);
+const half=Math.ceil(ready.length/2);
+$("ready").innerHTML=[ready.slice(0,half),ready.slice(half)].map(g=>`<table class="check"><tbody>${g.map(r=>`<tr><td class="tick">✓</td><td><strong>${r[0]}</strong><div class="small">${r[1]}</div></td></tr>`).join("")}</tbody></table>`).join("");
+tbl("accept",["Area","Standard","Evidence","Status"],accept.map(r=>[`<strong>${r[0]}</strong>`,r[1],r[2],r[3]==="Met"?pill("g","Met"):pill("a",r[3])]));
+tbl("sustain",null,sustain.map(r=>[`<strong style="white-space:nowrap">${r[0]}</strong>`,r[1]]));
+// ---------- 3 training ----------
+const qstat = r => { if(!r[4]) return {e:"Not yet",c:"n",t:"Retest booked",k:"n"}; const x=D(r[4]); x.setFullYear(x.getFullYear()+1); const g=dayGap(TODAY,x); return {e:fmt(x),c:g<0?"r":g<=60?"a":"g",t:g<0?"Lapsed, no solo flight":g<=60?`Refresher due, ${g} days left`:"Current"}; };
+const qs=quals.map(qstat);
+$("tkpis").innerHTML=kpi(quals.length,"People shown in this sample")+kpi(qs.filter(x=>x.c==="g").length,"Current")+kpi(qs.filter(x=>x.c==="a").length,"Refresher due within 60 days")+kpi(qs.filter(x=>x.c==="r").length,"Lapsed")+kpi(qs.filter(x=>x.c==="n").length,"Still qualifying")+kpi(quals.filter(r=>r[2]==="Instructor").length,"Customer instructors");
+tbl("courses",["Role","Course","Length","Passes when"],courses.map(r=>[`<strong>${r[0]}</strong>`,r[1],r[2],r[3]]));
+const sel=$("csel"); sel.innerHTML=["All customers",...new Set(quals.map(r=>r[0]))].map(c=>`<option>${c}</option>`).join("");
+const drawQ=()=>tbl("quals",["ID","Customer","Role","Unit","Last score","Qualified until","Status"],quals.filter(r=>sel.selectedIndex===0||r[0]===sel.value).map(r=>{const s=qstat(r);return [`<strong>${r[1]}</strong>`,r[0],r[2],r[3],r[5]+"%",s.e,pill(s.c,s.t)];}));
+sel.onchange=drawQ; drawQ();
+tbl("checkride",["Skill","How it counts"],checkride);
+// ---------- 4 escalation ----------
+tbl("sev",["Severity","What it means","First action","First response","Customer update","Owner"],sev.map(r=>[pill(r[1],r[0]),r[2],r[3],r[4],r[5],r[6]]));
+$("steps").innerHTML=steps.map((s,i)=>`<div><strong>${i+1} · ${s[0]}</strong>${s[1]}</div>`).join("");
+tbl("cases",["Case","Customer","Severity","Problem","With","Age","Latest"],cases.map(c=>[`<strong>${c[0]}</strong>`,c[1],c[2],c[3],c[6],c[5]?pill("g",`Closed in ${dayGap(D(c[4]),D(c[5]))} days`):pill("a",`Open ${dayGap(D(c[4]),TODAY)} days`),c[7]]));
+tbl("voc",["Heard from","Feedback","Sent to","Change","Status"],voc.map(r=>[r[0],r[1],r[2],r[3],pill(r[5],r[4])]));
+// ---------- tabs ----------
+const show = id => { document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id)); document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===id)); };
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ show(t.dataset.tab); history.replaceState(null,"","#"+t.dataset.tab); window.scrollTo(0,0); });
+const fromHash=()=>{ const h=location.hash.slice(1); if(["dashboard","deployment","training","escalation"].includes(h)) { show(h); window.scrollTo(0,0); } };
+addEventListener("hashchange",fromHash); fromHash();
+</script>
+</body>
+</html>

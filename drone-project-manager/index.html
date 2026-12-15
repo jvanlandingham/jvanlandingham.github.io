@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Senior Project Manager, Drone Services | Josh VanLandingham, PMP</title>
+<style>
+  :root {
+    --navy: #102b49;
+    --blue: #1769aa;
+    --ink: #203044;
+    --muted: #607186;
+    --line: #dce4ec;
+    --bg: #f4f7fa;
+    --tint: #edf5fc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+  .container { width: min(1120px, 92%); margin: auto; }
+  a { color: var(--blue); }
+  header { background: var(--navy); color: #fff; padding: 72px 0 56px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; color: #a9c9e6; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 16px 0 12px; }
+  h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.2; margin: 0 0 16px; color: var(--navy); }
+  h3 { margin: 0 0 6px; color: var(--navy); font-size: 19px; line-height: 1.3; }
+  .intro { max-width: 800px; font-size: 19px; color: #d9e6f3; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .btn-primary { background: #fff; color: var(--navy); }
+  .btn-ghost { border: 1px solid #6f93b6; color: #fff; }
+  .btn-ghost:hover { background: #234663; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .metric { background: #234663; border-radius: 9px; padding: 18px 20px; }
+  .metric strong { display: block; font-size: 28px; color: #fff; line-height: 1.2; }
+  .metric span { font-size: 13px; color: #d9e6f3; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .nav-inner { display: flex; flex-wrap: wrap; gap: 22px; padding: 14px 0; }
+  nav a { color: var(--navy); text-decoration: none; font-size: 14px; font-weight: bold; }
+  nav a:hover { color: var(--blue); }
+  main section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(22px, 4vw, 42px); margin: 30px 0; }
+  .label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; color: var(--blue); margin-bottom: 6px; }
+  .lead { font-size: 18px; max-width: 880px; color: #43566c; margin-top: 0; }
+  .fit { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  .fit th, .fit td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .fit th { background: var(--tint); color: var(--navy); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .fit td:first-child { font-weight: bold; color: var(--navy); width: 32%; }
+  .subhead { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 34px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: #fbfdff; display: flex; flex-direction: column; }
+  .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .card p { margin: 0 0 8px; }
+  .card ul { padding-left: 18px; margin: 6px 0 12px; }
+  .card li { margin-bottom: 6px; }
+  .card .tags { margin-top: auto; }
+  .result { font-weight: bold; color: var(--navy); }
+  .status { display: inline-block; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 10px; background: #fff1d6; color: #7a5200; margin-left: 6px; vertical-align: middle; }
+  .highlight { border-left: 4px solid var(--blue); background: var(--tint); padding: 16px 20px; margin: 22px 0 0; }
+  .tag { display: inline-block; background: #e7f0f8; color: var(--navy); padding: 4px 10px; margin: 4px 4px 0 0; border-radius: 5px; font-size: 13px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 0; counter-reset: step; }
+  .flow div { background: var(--tint); border-radius: 8px; padding: 14px; font-size: 14px; position: relative; }
+  .flow div strong { display: block; color: var(--navy); margin-bottom: 4px; }
+  .timeline { list-style: none; padding: 0; margin: 10px 0 0; }
+  .timeline li { position: relative; padding: 0 0 20px 26px; border-left: 2px solid var(--line); }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+  .timeline .when { font-size: 13px; color: var(--muted); }
+  .timeline h3 { font-size: 17px; margin: 0; }
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; }
+  .skills p { margin: 0 0 12px; font-size: 15px; }
+  footer { background: var(--navy); color: #d9e6f3; padding: 32px 0; margin-top: 46px; font-size: 14px; }
+  footer a { color: #fff; }
+  @media (max-width: 800px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .cards, .two-col { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .fit td:first-child { width: auto; }
+    header { padding: 48px 0; }
+  }
+  @media print {
+    nav, .actions { display: none; }
+    header, footer { background: #fff; color: var(--ink); }
+    .intro, .metric span, .metric strong, .eyebrow { color: var(--ink); }
+    .metric { background: var(--tint); }
+    main section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header style="padding:46px 0 36px">
+  <div class="container">
+    <a href="../" style="color:#a9c9e6;font-size:14px;text-decoration:none">← jvanlandingham.github.io</a>
+    <h1>Josh VanLandingham, PMP</h1>
+    <p class="intro">How my experience lines up with leading drone services projects, with work samples to show how I would run them.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="../drone-services/">Open the work samples</a>
+      <a class="btn btn-ghost" href="../assets/Josh-VanLandingham-Resume.pdf" target="_blank" rel="noopener">View Résumé (PDF) ↗</a>
+      <a class="btn btn-ghost" href="mailto:joshvan81@aol.com">Email</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="fit">
+    <div class="label">Role Fit</div>
+    <h2>Senior Project Manager, Drone Services (Skyports, Columbus)</h2>
+    <p class="lead">The role is about owning delivery from contract and site readiness through data capture, processing, quality checks and customer acceptance, across several projects at once, with the budget visible the whole way. That is the work I've done for most of my career, in regulated, safety-critical settings, and I live in the Columbus area.</p>
+    <table class="fit">
+      <thead><tr><th>What the role needs</th><th>Where I've done it</th></tr></thead>
+      <tbody>
+        <tr><td>PMP or recognized project management qualification</td><td><strong>Project Management Professional (PMP)</strong>, Project Management Institute, 2026. Agile, waterfall and hybrid delivery at Honda.</td></tr>
+        <tr><td>Turn contracts and requirements into plans with scope, milestones, acceptance criteria, budgets and owners</td><td>Defined tasks, deliverables and timelines for every function group in an 18-month, $800K enterprise rollout. Today I set the verification and validation work standards that decide when an over-the-air software release is acceptable.</td></tr>
+        <tr><td>Manage several projects at once: priorities, dependencies, resources</td><td>Managed <strong>9–12 concurrent vehicle development projects</strong>, each at a different phase from concept to mass production, tracking 200+ internal and 60+ supplier deliverables, with multi-year resource forecasts at ~93% accuracy.</td></tr>
+        <tr><td>Own budgets, scope changes and customer relationships; get difficult projects back on track</td><td>Took over an $800K rollout running <strong>5 months behind and $150K over budget</strong>, cut non-value-added scope and delivered it on time and on budget. Owned department OpEx/CapEx budgets. Delivered the autonomous ATV project for ~$960K against $1M, and a $5.5M facility $180K under budget using change orders to cut unneeded scope.</td></tr>
+        <tr><td>Deployment readiness, site access and suppliers</td><td>Managed a <strong>$5.5M</strong> test facility from specification through commissioning with facilities, purchasing and three supplier teams, against acceptance criteria I wrote. Led the owner-side build-out of a commercial site ($237K against a $250K budget, opened a month early) and a four-unit renovation as general contractor with 5 subcontractors.</td></tr>
+        <tr><td>Data capture → processing → quality checks → usable outputs</td><td>Built a field capture app for my business: guided phone capture, automated processing, quality warnings and human approval before anything goes out. Built RTC dashboards of progress vs. plan, risk and budget for project teams, managers and executives. 98% first-time pass rate on official technical submissions at Honda.</td></tr>
+        <tr><td>Lead across teams without direct reporting lines; challenge unrealistic assumptions</td><td>Led Honda's first autonomous off-road vehicle program across four Honda companies and suppliers in Ohio, California, Michigan, Germany and Japan. Took 11 vehicles through EPA, CARB and EU emissions certification with no rejections; a 2016 negotiation saved $2M+ in warranty cost.</td></tr>
+        <tr><td>Field operations, safety and regulated environments</td><td>Wrote the field test safety program for autonomous vehicles (emergency stops, shutdown on signal loss, line-of-sight operation): <strong>zero safety incidents across 8 months of testing</strong>. Led testing at proving grounds in Ohio, California and Colorado. FAA Part 107 training in progress.</td></tr>
+        <tr><td>Build templates and routines that scale</td><td>Wrote the SOPs, KPIs and training that let my shop run without me there daily; standardized workflows across 2 divisions, 4 departments and Japan R&amp;D. See the <a href="../drone-services/#templates">delivery templates</a>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Josh VanLandingham · Marysville, Ohio · <a href="mailto:joshvan81@aol.com">joshvan81@aol.com</a> · <a href="https://www.linkedin.com/in/joshvanlandingham" target="_blank" rel="noopener">LinkedIn</a><br>
+    Independent page. Not affiliated with or endorsed by Skyports.
+  </div>
+</footer>
+
+</body>
+</html>
